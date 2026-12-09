@@ -1,0 +1,420 @@
+[
+  {
+    "title": "HTML boilerplate",
+    "question": "Write a minimal valid HTML page with charset UTF-8, a viewport meta tag, the title \"My page\", a linked stylesheet \"styles.css\", and an empty body.",
+    "explanation": "A valid HTML page starts with <!doctype html>. The <head> holds metadata: charset, viewport, title, and stylesheet links. The <body> is where visible content goes. The <link> tag uses rel=\"stylesheet\" and href to point to the CSS file.",
+    "type": "code",
+    "code": "<!-- Write a complete HTML boilerplate -->\n",
+    "answer": "(?=.*<!doctype\\s+html)(?=.*<html)(?=.*charset)(?=.*viewport)(?=.*<title>My page<\\/title>)(?=.*rel=[\"']stylesheet[\"'])(?=.*href=[\"']styles\\.css[\"'])(?=.*<body)",
+    "timer": 180,
+    "points": 3
+  },
+  {
+    "title": "Link a stylesheet",
+    "question": "Inside a <head> element, write the tag that links the external stylesheet \"styles.css\".\n\nExpected tag: <link rel=\"stylesheet\" href=\"styles.css\" />",
+    "explanation": "The <link> tag lives in <head>. The two required attributes are rel=\"stylesheet\" (tells the browser it's a CSS file) and href with the path to the file. It is a void element — it has no closing tag.",
+    "type": "code",
+    "code": "<head>\n  <!-- Link the stylesheet here -->\n</head>\n",
+    "answer": "(?=.*<link)(?=.*rel=[\"']stylesheet[\"'])(?=.*href=[\"']styles\\.css[\"'])",
+    "timer": 60,
+    "points": 1
+  },
+  {
+    "title": "Viewport meta tag",
+    "question": "Write the meta tag that makes the page responsive. It must set width to device-width and initial-scale to 1.0.",
+    "explanation": "The viewport meta tag tells mobile browsers not to zoom out the page. The name attribute is \"viewport\" and the content attribute sets width=device-width (use the real screen width) and initial-scale=1.0 (no zoom on load).",
+    "type": "code",
+    "code": "<head>\n  <!-- Add the viewport meta tag -->\n</head>\n",
+    "answer": "(?=.*<meta)(?=.*name=[\"']viewport[\"'])(?=.*width=device-width)(?=.*initial-scale=1)",
+    "timer": 60,
+    "points": 1
+  },
+  {
+    "title": "Semantic page structure",
+    "question": "Write a page body using only semantic HTML elements: a <header> with an <h1>, a <main> containing a <section> with an <h2>, and a <footer> with a <p>. No <div>.",
+    "explanation": "Semantic elements describe their purpose: <header> for introductory content, <main> for the main content, <section> for a thematic grouping, <footer> for closing content. Using them instead of <div> improves accessibility and SEO.",
+    "type": "code",
+    "code": "<body>\n  <!-- Use semantic elements: header, main, section, footer -->\n</body>\n",
+    "answer": "(?=.*<header)(?=.*<h1)(?=.*<main)(?=.*<section)(?=.*<h2)(?=.*<footer)(?=.*<p)",
+    "timer": 120,
+    "points": 2
+  },
+  {
+    "title": "Image with alt text",
+    "question": "Write an <img> tag with src \"photo.jpg\" and the alt text \"A beautiful landscape\".",
+    "explanation": "The <img> tag is void (no closing tag). The src attribute points to the image file. The alt attribute provides a text description used by screen readers and shown when the image cannot load — it must always be present.",
+    "type": "code",
+    "code": "<!-- Write the img tag -->\n",
+    "answer": "(?=.*<img)(?=.*src=[\"']photo\\.jpg[\"'])(?=.*alt=[\"']A beautiful landscape[\"'])",
+    "timer": 60,
+    "points": 1
+  },
+  {
+    "title": "Card article structure",
+    "question": "Write an <article> with class \"card\" that contains: an <img> with an alt, an <h3> with class \"card-title\", and a <span> with class \"card-tag\".",
+    "explanation": "The <article> element represents a self-contained piece of content. Classes are added with the class attribute. Inside, <h3> provides a heading and <span> is an inline container used here as a tag label. The structure matches the lightbox card pattern.",
+    "type": "code",
+    "code": "<!-- Write the article card structure -->\n",
+    "answer": "(?=.*<article)(?=.*class=[\"']card[\"'])(?=.*<img)(?=.*alt=)(?=.*<h3)(?=.*card-title)(?=.*<span)(?=.*card-tag)",
+    "timer": 120,
+    "points": 2
+  },
+  {
+    "title": "Nav with list",
+    "question": "Write a <footer> containing a <nav> with an unordered list of two links: \"Home\" and \"About\".",
+    "explanation": "Navigation is marked up with <nav>. Inside, an unordered list <ul> holds list items <li>. This pattern is the standard way to create navigation menus: semantic, accessible, and easy to style with CSS.",
+    "type": "code",
+    "code": "<!-- Write footer > nav > ul > li items -->\n",
+    "answer": "(?=.*<footer)(?=.*<nav)(?=.*<ul)(?=.*<li)(?=.*Home)(?=.*About)",
+    "timer": 90,
+    "points": 2
+  },
+  {
+    "title": "CSS universal reset",
+    "question": "Write a CSS rule using the universal selector that sets margin and padding to 0 for every element on the page.",
+    "explanation": "The universal selector * matches all elements. Browsers apply default margins and paddings (e.g. on <body>, <h1>, <p>). Resetting them to 0 gives you a predictable baseline before adding your own spacing.",
+    "type": "code",
+    "code": "/* Write the universal reset rule */\n",
+    "answer": "(?=.*\\*\\s*\\{)(?=.*margin:\\s*0)(?=.*padding:\\s*0)",
+    "timer": 60,
+    "points": 1
+  },
+  {
+    "title": "Google Fonts @import",
+    "question": "Write the CSS @import rule to load the font \"Roboto\" with weights 400 and 700 from Google Fonts.",
+    "explanation": "@import must be the very first rule in a CSS file (before any other rules). It loads an external stylesheet — here a Google Fonts URL. The family name and weight range are specified as query parameters in the URL.",
+    "type": "code",
+    "code": "/* Write the @import rule at the top */\n",
+    "answer": "(?=.*@import)(?=.*fonts\\.googleapis\\.com)(?=.*Roboto)",
+    "timer": 90,
+    "points": 2
+  },
+  {
+    "title": "font-family with fallback",
+    "question": "Write a CSS rule for body that sets the background color to rgb(209, 209, 209), the text color to rgb(33, 33, 33), and the font to \"Geomini\" with sans-serif as fallback.",
+    "explanation": "The font-family property accepts a comma-separated list. The browser tries each font in order and uses the first one it can find. Always end with a generic family (sans-serif, serif, monospace) as a final fallback in case the custom font fails to load.",
+    "type": "code",
+    "code": "/* Write the body rule */\n",
+    "answer": "(?=.*body\\s*\\{)(?=.*background-color)(?=.*rgb\\s*\\(\\s*209)(?=.*font-family)(?=.*Geomini)(?=.*sans-serif)",
+    "timer": 90,
+    "points": 2
+  },
+  {
+    "title": "max-width on images",
+    "question": "Write a CSS rule that prevents all images from ever being wider than their container.",
+    "explanation": "By default, images display at their natural size and can overflow their container. Setting max-width: 100% on the img selector makes every image scale down when its container is narrower, without preventing it from being smaller than 100%.",
+    "type": "code",
+    "code": "/* Write the img rule */\n",
+    "answer": "(?=.*img\\s*\\{)(?=.*max-width:\\s*100%)",
+    "timer": 60,
+    "points": 1
+  },
+  {
+    "title": "Flexbox container",
+    "question": "Write a CSS rule for .filter-container that creates a flex layout with wrapping, horizontally centered items, and a 20px gap between them.",
+    "explanation": "display: flex turns the container into a flex container. flex-wrap: wrap allows items to move to the next row when there is not enough space. justify-content: center aligns items along the main axis. gap sets the spacing between flex items without using margins.",
+    "type": "code",
+    "code": ".filter-container {\n  /* Add flex properties */\n}\n",
+    "answer": "(?=.*display:\\s*flex)(?=.*flex-wrap:\\s*wrap)(?=.*justify-content:\\s*center)(?=.*gap:\\s*20px)",
+    "timer": 90,
+    "points": 2
+  },
+  {
+    "title": "Class and descendant selectors",
+    "question": "Write a single CSS rule targeting both .card .card-title and .card .card-tag that sets opacity to 0, position to absolute, bottom to 12px, color to white, and font-size to 10px.",
+    "explanation": "A descendant selector like .card .card-title targets any .card-title inside a .card, at any depth. Grouping two selectors with a comma applies the same declarations to both. This avoids repeating the same block twice.",
+    "type": "code",
+    "code": "/* Target both .card .card-title and .card .card-tag */\n",
+    "answer": "(?=.*\\.card\\s+\\.card-title)(?=.*\\.card\\s+\\.card-tag)(?=.*opacity:\\s*0)(?=.*position:\\s*absolute)(?=.*bottom:\\s*12px)(?=.*color:\\s*white)",
+    "timer": 120,
+    "points": 2
+  },
+  {
+    "title": "position: relative and absolute",
+    "question": "Write a CSS rule for .card with position: relative and cursor: pointer. Then write .card::before with position: absolute and inset: 0 to make it cover the whole card.",
+    "explanation": "An absolutely positioned element is placed relative to its nearest positioned ancestor. Setting position: relative on .card makes it that anchor. inset: 0 is shorthand for top: 0; right: 0; bottom: 0; left: 0, stretching the pseudo-element across the entire card.",
+    "type": "code",
+    "code": ".card {\n  /* relative + cursor */\n}\n\n.card::before {\n  /* absolute overlay with inset */\n}\n",
+    "answer": "(?=.*position:\\s*relative)(?=.*cursor:\\s*pointer)(?=.*position:\\s*absolute)(?=.*inset:\\s*0)",
+    "timer": 120,
+    "points": 2
+  },
+  {
+    "title": "::before pseudo-element",
+    "question": "Write a .card::before rule that creates an invisible overlay: content must be an empty string, position absolute, inset 0, opacity 0, and background color #0f2630.",
+    "explanation": "Pseudo-elements like ::before are generated content inserted before the element's real content. They must have content set (even to \"\") to appear. Here it acts as a dark overlay — invisible by default (opacity: 0) and shown on hover.",
+    "type": "code",
+    "code": "/* Write the ::before pseudo-element rule */\n",
+    "answer": "(?=.*::before)(?=.*content:\\s*[\"'][\"'])(?=.*position:\\s*absolute)(?=.*inset:\\s*0)(?=.*opacity:\\s*0)(?=.*background)",
+    "timer": 150,
+    "points": 3
+  },
+  {
+    "title": "linear-gradient background",
+    "question": "Write a background property using linear-gradient that goes from rgb(32, 38, 40) at 0% to rgba(77, 72, 24, 0.35) at 100%, flowing upward (0deg).",
+    "explanation": "linear-gradient() creates a smooth transition between colors. The first argument is the direction (0deg = bottom to top). Then come color stops: each is a color followed by an optional percentage position. rgba() allows a semi-transparent color using the fourth value (0–1).",
+    "type": "code",
+    "code": ".card::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  /* Write the gradient background */\n}\n",
+    "answer": "(?=.*linear-gradient)(?=.*0deg)(?=.*rgb\\s*\\(\\s*32)(?=.*rgba\\s*\\(\\s*77)",
+    "timer": 120,
+    "points": 2
+  },
+  {
+    "title": "transition property",
+    "question": "Write a CSS rule for .card:hover .card-title that sets opacity to 1 and adds a transition animating all properties over 450ms with ease-in-out timing.",
+    "explanation": "The transition property shorthand takes: property (all = everything), duration (450ms), and timing function (ease-in-out = slow start and end). It is placed on the element that changes, not on :hover. Applying it to :hover means the animation only plays when entering hover, not when leaving.",
+    "type": "code",
+    "code": ".card:hover .card-title {\n  /* opacity 1 + transition */\n}\n",
+    "answer": "(?=.*:hover)(?=.*opacity:\\s*1)(?=.*transition)(?=.*450ms)(?=.*ease-in-out)",
+    "timer": 90,
+    "points": 2
+  },
+  {
+    "title": "border-bottom and padding shorthand",
+    "question": "Write a CSS rule for .home-header that centers its text, sets padding to 20px top and bottom (0 left and right), adds a 2px solid border in color #df2e2e on the bottom only, and a 30px bottom margin.",
+    "explanation": "padding: 20px 0 is a shorthand: first value is top/bottom, second is left/right. border-bottom applies a border only to the bottom edge — unlike border which applies to all four sides. margin-bottom pushes the content below away from the header.",
+    "type": "code",
+    "code": ".home-header {\n  /* text-align, padding, border-bottom, margin-bottom */\n}\n",
+    "answer": "(?=.*text-align:\\s*center)(?=.*padding:\\s*20px\\s*0)(?=.*border-bottom:)(?=.*2px)(?=.*solid)(?=.*#df2e2e)(?=.*margin-bottom:\\s*30px)",
+    "timer": 120,
+    "points": 2
+  },
+  {
+    "title": "Hover opacity toggle",
+    "question": "Using two CSS rules, make .card .card-tag invisible by default (opacity 0) and fully visible on hover (opacity 1). Both rules must include a transition of all properties over 450ms ease-in-out.",
+    "explanation": "The pattern of opacity: 0 by default and opacity: 1 on :hover is a clean way to show/hide elements without removing them from the layout (unlike display: none). The transition on both rules ensures smooth animation in both directions — entering and leaving hover.",
+    "type": "code",
+    "code": "/* Default state */\n\n/* Hover state */\n",
+    "answer": "(?=.*\\.card\\s+\\.card-tag)(?=.*opacity:\\s*0)[\\s\\S]*(?=.*:hover\\s+\\.card-tag|:hover\\s*\\.card-tag)(?=.*opacity:\\s*1)(?=.*transition)[\\s\\S]*transition",
+    "timer": 120,
+    "points": 2
+  },
+  {
+    "title": "Absolute positioning: left and right",
+    "question": "Inside a .card (position: relative), write two rules: .card .card-title positioned 12px from the left at the bottom, and .card .card-tag positioned 12px from the right at the bottom. Both absolute.",
+    "explanation": "With position: absolute, left and right offset the element from the edges of its positioned ancestor (.card). Using left: 12px anchors the title to the left side while right: 12px anchors the tag to the right side — both sit 12px from the bottom.",
+    "type": "code",
+    "code": ".card .card-title {\n  position: absolute;\n  /* left and bottom */\n}\n\n.card .card-tag {\n  position: absolute;\n  /* right and bottom */\n}\n",
+    "answer": "(?=.*\\.card-title)(?=.*left:\\s*12px)(?=.*\\.card-tag)(?=.*right:\\s*12px)(?=.*bottom:\\s*12px)",
+    "timer": 90,
+    "points": 2
+  },
+  {
+    "title": "What does position: relative do?",
+    "question": "An element has position: relative. No top, left, right or bottom values are set. What effect does this have on the element itself and on its children?",
+    "explanation": "position: relative does not move the element — it stays in its normal position in the flow. Its real purpose is to establish a positioning context: any child with position: absolute will be placed relative to this ancestor instead of the viewport.",
+    "type": "multiple",
+    "options": [
+      "Moves the element to the top-left corner of the page",
+      "Removes the element from normal document flow",
+      "Keeps the element in place but makes it a positioning context for absolute children",
+      "Positions the element relative to the viewport"
+    ],
+    "answer": "Keeps the element in place but makes it a positioning context for absolute children"
+  },
+  {
+    "title": "opacity: 0 vs display: none",
+    "question": "A card overlay uses opacity: 0 instead of display: none. What is the key difference?",
+    "explanation": "opacity: 0 makes the element invisible but it still occupies space in the layout and can receive CSS transitions. display: none removes it from the layout entirely — no space, no transitions. opacity: 0 is the right choice when you want to animate the reveal with transition.",
+    "type": "multiple",
+    "options": [
+      "They are identical — both hide the element completely",
+      "opacity: 0 hides the element but keeps its space and allows transitions; display: none removes it from layout entirely",
+      "display: none keeps the space; opacity: 0 collapses it",
+      "opacity: 0 only works inside a flex container"
+    ],
+    "answer": "opacity: 0 hides the element but keeps its space and allows transitions; display: none removes it from layout entirely"
+  },
+  {
+    "title": "CSS specificity",
+    "question": "Which of these selectors is the most specific and would win if all four targeted the same element?",
+    "explanation": "Specificity is calculated by counting selector components. Each class counts as 10, each element as 1. .card .card-title has two classes (20). article.card .card-title adds one element (21). .card .card-title:hover adds a pseudo-class which counts as a class (30). #header counts as 100 — IDs always beat classes.",
+    "type": "multiple",
+    "options": [
+      ".card-title",
+      ".card .card-title",
+      ".card .card-title:hover",
+      "#header"
+    ],
+    "answer": "#header"
+  },
+  {
+    "title": "What does flex-wrap: wrap do?",
+    "question": "A .filter-container has display: flex and flex-wrap: wrap. What happens when there are more cards than can fit on one row?",
+    "explanation": "By default, flex items try to stay on a single line and may shrink or overflow. flex-wrap: wrap allows items to flow onto the next line when there is not enough horizontal space, creating a natural grid-like layout without media queries.",
+    "type": "multiple",
+    "options": [
+      "The overflow cards are hidden",
+      "All cards are forced onto one row and shrink to fit",
+      "Cards that don't fit wrap onto the next row automatically",
+      "The container grows taller but cards stay on one row"
+    ],
+    "answer": "Cards that don't fit wrap onto the next row automatically"
+  },
+  {
+    "title": "Purpose of the alt attribute",
+    "question": "Why is the alt attribute on <img> required for good practice?",
+    "explanation": "The alt attribute serves two purposes: screen readers read it aloud for visually impaired users, and browsers display it as text when the image fails to load (broken link, slow connection). An empty alt alt=\"\" is valid for decorative images, but meaningful images need descriptive text.",
+    "type": "multiple",
+    "options": [
+      "It sets the tooltip shown when hovering over the image",
+      "It tells the browser the image dimensions so it reserves space",
+      "It provides a text description for screen readers and when the image cannot load",
+      "It is required for the image to display in all browsers"
+    ],
+    "answer": "It provides a text description for screen readers and when the image cannot load"
+  },
+  {
+    "title": "What does inset: 0 expand to?",
+    "question": "The .card::before rule uses inset: 0 to cover the entire card. What four properties does this shorthand expand to?",
+    "explanation": "inset is a logical shorthand for the four offset properties. inset: 0 sets top: 0; right: 0; bottom: 0; left: 0, stretching the absolutely positioned element to fill its entire positioned ancestor. It is equivalent to the older pattern of setting all four offsets individually.",
+    "type": "multiple",
+    "options": [
+      "margin: 0 on all four sides",
+      "padding: 0 on all four sides",
+      "top: 0; right: 0; bottom: 0; left: 0",
+      "width: 100%; height: 100%; top: 0; left: 0"
+    ],
+    "answer": "top: 0; right: 0; bottom: 0; left: 0"
+  },
+  {
+    "title": "Full card CSS rule",
+    "question": "Write a CSS rule for .card that sets max-width to 320px, position to relative, and cursor to pointer.",
+    "explanation": "max-width: 320px limits the card width without making it fixed — it can still be narrower on small screens. position: relative is set here not to move the card, but to make it the anchor for all absolutely positioned children (overlay, title, tag). cursor: pointer gives a visual click hint.",
+    "type": "code",
+    "code": ".card {\n  /* max-width, position, cursor */\n}\n",
+    "answer": "(?=.*\\.card\\s*\\{)(?=.*max-width:\\s*320px)(?=.*position:\\s*relative)(?=.*cursor:\\s*pointer)",
+    "timer": 90,
+    "points": 2
+  },
+  {
+    "title": "Hover on ::before overlay",
+    "question": "Write a CSS rule for .card:hover::before that reveals the overlay by setting opacity to 1 with a transition of all properties over 450ms ease-in-out.",
+    "explanation": "Combining :hover and ::before in one selector — .card:hover::before — targets the pseudo-element only when the card is hovered. Setting opacity: 1 makes the dark gradient overlay appear. The transition here controls the fade-in speed when entering hover.",
+    "type": "code",
+    "code": ".card:hover::before {\n  /* opacity and transition */\n}\n",
+    "answer": "(?=.*:hover::before|:hover:before)(?=.*opacity:\\s*1)(?=.*transition)(?=.*450ms)(?=.*ease-in-out)",
+    "timer": 90,
+    "points": 2
+  },
+  {
+    "title": "rgba() color with transparency",
+    "question": "Write a CSS background property using rgba() that sets a dark color (red 77, green 72, blue 24) at 35% opacity.",
+    "explanation": "rgba() is the same as rgb() but with a fourth argument: the alpha channel from 0 (fully transparent) to 1 (fully opaque). 35% opacity is 0.35. This is used in the gradient stop to let the card image show through slightly at the top of the overlay.",
+    "type": "code",
+    "code": ".overlay {\n  /* Write the background with rgba() at 35% opacity */\n}\n",
+    "answer": "(?=.*background)(?=.*rgba\\s*\\()(?=.*77)(?=.*72)(?=.*24)(?=.*0\\.35)",
+    "timer": 90,
+    "points": 2
+  },
+  {
+    "title": "Filter container with cards",
+    "question": "Write a <section> containing a <div class=\"filter-container\"> with exactly three <article class=\"card\"> elements inside. Each article must have an <img> with alt and an <h3> with class \"card-title\".",
+    "explanation": "This matches the structure used in the lightbox project. The outer <section> groups the content semantically. The <div class=\"filter-container\"> is the flex parent. Each <article class=\"card\"> is an independent, self-contained card unit with its own image and title.",
+    "type": "code",
+    "code": "<!-- Write the section > div.filter-container > article.card structure -->\n",
+    "answer": "(?=.*<section)(?=.*filter-container)(?=.*<article)(?=.*class=[\"']card[\"'])[\\s\\S]*<article[\\s\\S]*<article(?=.*<img)(?=.*alt=)(?=.*card-title)",
+    "timer": 150,
+    "points": 3
+  },
+  {
+    "title": "Heading hierarchy",
+    "question": "Write the three heading levels used in the lightbox project: an <h1> inside a <header>, an <h2> inside a <section>, and an <h3> inside an <article>.",
+    "explanation": "HTML headings h1–h6 form a document outline. <h1> is the top-level page title (one per page). <h2> marks major sections. <h3> marks sub-sections or card titles. Using them in order (never skipping levels) is important for accessibility and SEO.",
+    "type": "code",
+    "code": "<!-- Write h1 in header, h2 in section, h3 in article -->\n",
+    "answer": "(?=.*<header)(?=.*<h1)(?=.*<section)(?=.*<h2)(?=.*<article)(?=.*<h3)",
+    "timer": 90,
+    "points": 2
+  },
+  {
+    "title": "font-weight and font-size on card text",
+    "question": "Write a CSS rule for .card .card-title that sets font-weight to normal and font-size to 10px.",
+    "explanation": "font-weight: normal is equivalent to 400. It overrides any bold inherited from heading elements. font-size: 10px sets a small size suitable for a label sitting over an image. These two properties control the visual weight and size of the text independently.",
+    "type": "code",
+    "code": ".card .card-title {\n  /* font-weight and font-size */\n}\n",
+    "answer": "(?=.*\\.card\\s+\\.card-title)(?=.*font-weight:\\s*normal)(?=.*font-size:\\s*10px)",
+    "timer": 60,
+    "points": 1
+  },
+  {
+    "title": "padding shorthand — four values",
+    "question": "Write a CSS padding shorthand using four values: 10px top, 20px right, 10px bottom, 20px left.",
+    "explanation": "The four-value padding shorthand follows the clockwise order: top, right, bottom, left — a good mnemonic is TRouBLe (Top Right Bottom Left). padding: 10px 20px 10px 20px. When opposite sides are equal you can shorten to two values: padding: 10px 20px.",
+    "type": "code",
+    "code": ".box {\n  /* padding with four values */\n}\n",
+    "answer": "(?=.*padding:\\s*10px\\s*20px\\s*10px\\s*20px)",
+    "timer": 60,
+    "points": 1
+  },
+  {
+    "title": "border shorthand — all sides",
+    "question": "Write a CSS border shorthand that applies a 1px solid #cccccc border to all four sides of .card.",
+    "explanation": "The border shorthand sets width, style, and color in one declaration: border: 1px solid #cccccc. It applies to all four sides at once. If you only want one side, use border-top, border-right, border-bottom, or border-left instead.",
+    "type": "code",
+    "code": ".card {\n  /* border shorthand: width style color */\n}\n",
+    "answer": "(?=.*\\.card\\s*\\{)(?=.*border:\\s*1px\\s*solid\\s*#cccccc|border:\\s*1px\\s*solid\\s*#ccc)",
+    "timer": 60,
+    "points": 1
+  },
+  {
+    "title": "color with rgb()",
+    "question": "Write a CSS rule for body that sets the text color to rgb(33, 33, 33) and the background-color to rgb(209, 209, 209).",
+    "explanation": "rgb() takes three values from 0 to 255 for red, green, and blue. rgb(33, 33, 33) is a very dark grey (equal values = grey scale). rgb(209, 209, 209) is a light grey. Using rgb() instead of hex makes the values easier to read and adjust.",
+    "type": "code",
+    "code": "body {\n  /* color and background-color using rgb() */\n}\n",
+    "answer": "(?=.*body\\s*\\{)(?=.*color:\\s*rgb\\s*\\(\\s*33)(?=.*background-color:\\s*rgb\\s*\\(\\s*209)",
+    "timer": 60,
+    "points": 1
+  },
+  {
+    "title": "Transition on the base element",
+    "question": "Write a CSS rule for .card:hover that only sets transition: all 450ms ease-in-out, with no other visual changes. Explain with a comment why this is placed on :hover.",
+    "explanation": "Placing transition on the :hover state means the animation applies when entering hover but not when leaving — the element snaps back instantly. Placing transition on the base element (without :hover) would animate both entering and leaving. The project places transition on both for symmetry.",
+    "type": "code",
+    "code": ".card:hover {\n  /* transition only — add a comment explaining why */\n}\n",
+    "answer": "(?=.*:hover)(?=.*transition:\\s*all)(?=.*450ms)(?=.*ease-in-out)",
+    "timer": 90,
+    "points": 2
+  },
+  {
+    "title": "Complete footer structure",
+    "question": "Write a <footer> with a <p> containing \"Made with love\" and a <nav> containing a <ul> with three <li> items: \"Home\", \"Gallery\", and \"Contact\".",
+    "explanation": "The footer typically combines text content and navigation. <p> is for paragraph text. <nav> + <ul> + <li> is the standard pattern for navigation links. Screen readers recognise <nav> as a landmark, so it improves keyboard navigation for assistive technology users.",
+    "type": "code",
+    "code": "<!-- Write the complete footer -->\n",
+    "answer": "(?=.*<footer)(?=.*<p)(?=.*Made with love)(?=.*<nav)(?=.*<ul)(?=.*<li)(?=.*Home)(?=.*Gallery)(?=.*Contact)",
+    "timer": 120,
+    "points": 2
+  },
+  {
+    "title": "Gradient from dark to transparent",
+    "question": "Write a CSS background using linear-gradient that flows upward (0deg) from a fully opaque dark color rgb(15, 38, 48) at 0% to a fully transparent black rgba(0, 0, 0, 0) at 100%.",
+    "explanation": "A gradient from an opaque color to fully transparent (alpha 0) creates a fade effect. This is common for image overlays: the bottom is covered by the dark color and fades out toward the top, letting the image show through clearly at the top while text at the bottom remains readable.",
+    "type": "code",
+    "code": ".overlay {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  /* Write the linear-gradient */\n}\n",
+    "answer": "(?=.*linear-gradient)(?=.*0deg)(?=.*rgb\\s*\\(\\s*15|rgba\\s*\\(\\s*15)(?=.*rgba\\s*\\(\\s*0,\\s*0,\\s*0,\\s*0\\)|transparent)",
+    "timer": 120,
+    "points": 2
+  },
+  {
+    "title": "Combine pseudo-class and pseudo-element",
+    "question": "Write a selector that targets the ::before pseudo-element of a .card only when the card is hovered. Set opacity to 1.",
+    "explanation": "Pseudo-classes (:hover) and pseudo-elements (::before) can be chained on the same selector. The order matters: the pseudo-class comes first, then the pseudo-element — .card:hover::before. This reads as: the ::before of a .card that is currently hovered.",
+    "type": "code",
+    "code": "/* Target .card::before only on hover */\n",
+    "answer": "(?=.*\\.card:hover::before|\\.card:hover:before)(?=.*opacity:\\s*1)",
+    "timer": 60,
+    "points": 1
+  },
+  {
+    "title": "Image responsive rule + card max-width",
+    "question": "Write two separate CSS rules: one that makes all img elements responsive (never wider than their container), and one that limits .card to a maximum width of 320px.",
+    "explanation": "These two rules work together. max-width: 100% on img prevents the image from bursting out of its card. max-width: 320px on .card caps the card size regardless of the flex container width. Together they ensure cards look good at any screen size without fixed widths.",
+    "type": "code",
+    "code": "/* Two rules: one for img, one for .card */\n",
+    "answer": "(?=.*img\\s*\\{)(?=.*max-width:\\s*100%)(?=.*\\.card\\s*\\{)(?=.*max-width:\\s*320px)",
+    "timer": 90,
+    "points": 2
+  }
+]

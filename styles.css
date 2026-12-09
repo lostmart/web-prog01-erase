@@ -1,16 +1,100 @@
 @import url("https://fonts.googleapis.com/css2?family=Geomini:wght@200..800&display=swap");
 
+/* general rules */
 * {
   margin: 0;
   padding: 0;
 }
 
 body {
-  background-color: rgb(15, 17, 25);
-  color: rgb(227, 227, 227);
+  background-color: rgb(209, 209, 209);
+  color: rgb(33, 33, 33);
   font-family: "Geomini", sans-serif;
 }
 
 img {
   max-width: 100%;
+}
+
+/*    class selectors   */
+.home-header {
+  text-align: center;
+  padding: 20px 0;
+  border-bottom: 2px solid #df2e2e;
+  margin-bottom: 30px;
+}
+
+.filter-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  max-width: 320px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.card .card-title,
+.card .card-tag {
+  opacity: 0;
+  bottom: 0;
+  color: white;
+  position: absolute;
+  bottom: 12px;
+  color: white;
+  font-size: 10px;
+  font-weight: normal;
+  transition: all 450ms ease-in-out;
+}
+
+.card .card-title {
+  left: 12px;
+}
+
+.card .card-tag {
+  right: 12px;
+}
+
+.card:hover {
+  transition: all 450ms ease-in-out;
+}
+
+.card img {
+  transition: all 250ms ease-in-out;
+}
+
+.card:hover img {
+  transform: scale(1.125);
+}
+
+.card:hover .card-title,
+.card:hover .card-tag {
+  opacity: 1;
+  transition: all 450ms ease-in-out;
+  z-index: 3;
+}
+
+.card:hover:before {
+  opacity: 1;
+  transition: all 450ms ease-in-out;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  background: #0f2630;
+  background: linear-gradient(
+    0deg,
+    rgba(32, 38, 40, 0.778) 0%,
+    rgba(77, 72, 24, 0.223) 100%
+  );
+  transition: all 450ms ease-in-out;
+  backdrop-filter: blur(1px);
+  z-index: 1;
 }
